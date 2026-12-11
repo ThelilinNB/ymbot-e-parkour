@@ -1,0 +1,6 @@
+FlashSAC model and learner portions are adapted from the UniLab project's
+Apache-2.0 implementation in src/unilab/algos/torch/flash_sac.
+
+They were modified for InstinctLab to use a synchronous Isaac Lab vector
+environment, compact visual-observation replay storage, and the existing
+WASABI/AMP discriminator. The synchronous runner itself is InstinctLab-specific.

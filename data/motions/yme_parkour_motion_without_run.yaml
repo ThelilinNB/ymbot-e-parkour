@@ -1,0 +1,7 @@
+selected_files:
+- yme_walk1_subject1_100_300_retargeted.npz
+- 13_36_yme_retargeted.npz
+
+motion_weights:
+- 0.4
+- 0.6
