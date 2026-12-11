@@ -463,10 +463,11 @@ class YmbotEParkourRoughEnvCfg_PLAY(YmbotEParkourRoughEnvCfg):
         self.commands.base_velocity.debug_vis = True
         self.events.physics_material = None
         # play 模式关闭 reset 关节随机扰动，便于稳定复现实验回放。
-        self.events.reset_robot_joints.params = {
-            "position_range": (0.0, 0.0),
-            "velocity_range": (0.0, 0.0),
-        }
+        if self.events.reset_robot_joints is not None:
+            self.events.reset_robot_joints.params = {
+                "position_range": (0.0, 0.0),
+                "velocity_range": (0.0, 0.0),
+            }
 
 
 @configclass
