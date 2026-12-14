@@ -102,7 +102,7 @@ class AlgorithmCfg(InstinctRlPpoAlgorithmCfg):
     value_loss_coef = 1.0
     use_clipped_value_loss = True
     clip_param = 0.2
-    entropy_coef = 0.006
+    entropy_coef = 0.01
     num_learning_epochs = 5
     num_mini_batches = 4
     learning_rate = 1.0e-3
@@ -118,7 +118,7 @@ class YmbotEParkourPPORunnerCfg(InstinctRlOnPolicyRunnerCfg):
     """YmbotEParkourPPORunnerCfg 配置类，集中保存 parkour 任务中该模块需要的超参数和开关。"""
     num_steps_per_env = 24
     max_iterations = 30000
-    save_interval = 5000
+    save_interval = 2000
     experiment_name = "ymbot_e_parkour"
     resume = False
     load_run = ""
