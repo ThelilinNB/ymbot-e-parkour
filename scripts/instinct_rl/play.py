@@ -167,6 +167,11 @@ def main():
                 sub_cfg.proportion = 1.0 / len(selected)
             terrain_gen.sub_terrains = selected
             terrain_gen.num_cols = max(len(selected), min(terrain_gen.num_cols, len(selected) * 2))
+            base_vel_cmd = getattr(getattr(env_cfg, "commands", None), "base_velocity", None)
+            if base_vel_cmd is not None and isinstance(getattr(base_vel_cmd, "velocity_ranges", None), dict):
+                base_vel_cmd.velocity_ranges = {
+                    k: v for k, v in base_vel_cmd.velocity_ranges.items() if k in selected
+                }
             print(f"[INFO] Filtered play sub_terrains to: {list(selected.keys())}")
 
     # create isaac environment
