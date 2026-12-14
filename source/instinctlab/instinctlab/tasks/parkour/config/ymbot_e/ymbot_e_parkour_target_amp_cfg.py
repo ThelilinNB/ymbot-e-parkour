@@ -386,9 +386,14 @@ class YmbotEParkourAmpEnvCfg(YmbotEParkourEnvCfg):
         # did not penalize standing still for a large part of that range.
         self.rewards.rewards.dont_wait.weight = -1.0
         self.rewards.rewards.dont_wait.params["command_threshold"] = 0.12
-        # Make actual uphill progress competitive with the always-on survival
-        # reward, without changing flat/downhill behavior.
-        self.rewards.rewards.uphill_forward_progress.weight = 1.0
+        # Make actual uphill progress and swing-foot lifting competitive with the
+        # always-on survival reward, without changing flat/downhill behavior.
+        self.rewards.rewards.adaptive_uphill_swing_clearance.weight = 2.0
+        self.rewards.rewards.uphill_forward_foot_placement.weight = 1.5
+        self.rewards.rewards.uphill_trailing_foot_swing.weight = 1.5
+        self.rewards.rewards.uphill_stalled_foothold_penalty.weight = -1.0
+        self.rewards.rewards.uphill_base_lift.weight = 1.0
+        self.rewards.rewards.uphill_forward_progress.weight = 1.5
         # Velocity-only promotion advanced the zeta=1 FlashSAC policy from
         # terrain level 1 to 3 roughly 6k iterations earlier, even when the
         # robot fell soon after briefly tracking its command.  Require robust
