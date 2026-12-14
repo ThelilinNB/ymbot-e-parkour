@@ -60,6 +60,12 @@ parser.add_argument(
     default=False,
     help="Whether to assign auxiliary rewards to each of the env's reward term.",
 )
+parser.add_argument(
+    "--terrain_types",
+    type=str,
+    default=None,
+    help="Optional comma-separated sub-terrain names to keep during play, or 'stairs' for all stair terrains.",
+)
 # append Instinct-RL cli arguments
 cli_args.add_instinct_rl_args(parser)
 # append AppLauncher cli args
@@ -145,6 +151,23 @@ def main():
         agent_cfg_dict = load_yaml(os.path.join(log_dir, "params", "agent.yaml"))
     else:
         agent_cfg_dict = agent_cfg.to_dict()
+
+    if args_cli.terrain_types:
+        terrain_gen = getattr(getattr(env_cfg.scene, "terrain", None), "terrain_generator", None)
+        if terrain_gen is not None and getattr(terrain_gen, "sub_terrains", None):
+            requested = [name.strip() for name in args_cli.terrain_types.split(",") if name.strip()]
+            if requested == ["stairs"]:
+                selected = {k: v for k, v in terrain_gen.sub_terrains.items() if "stair" in k}
+            else:
+                selected = {k: v for k, v in terrain_gen.sub_terrains.items() if k in requested}
+            if not selected:
+                available = sorted(terrain_gen.sub_terrains.keys())
+                raise ValueError(f"No matching sub_terrains for --terrain_types={args_cli.terrain_types!r}. Available: {available}")
+            for sub_cfg in selected.values():
+                sub_cfg.proportion = 1.0 / len(selected)
+            terrain_gen.sub_terrains = selected
+            terrain_gen.num_cols = max(len(selected), min(terrain_gen.num_cols, len(selected) * 2))
+            print(f"[INFO] Filtered play sub_terrains to: {list(selected.keys())}")
 
     # create isaac environment
     env = gym.make(args_cli.task, cfg=env_cfg, render_mode="rgb_array" if args_cli.video else None)
