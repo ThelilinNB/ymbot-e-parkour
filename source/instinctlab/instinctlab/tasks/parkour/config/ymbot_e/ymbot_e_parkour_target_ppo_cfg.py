@@ -62,10 +62,10 @@ def _configure_stair_commands_for_ymbot_e(command_cfg):
     command_cfg.velocity_ranges.pop("hf_pyramid_slope_inv", None)
     # 台阶类地形对 YmbotE 使用更低的前进速度，给摆腿和抬脚留出时间。
     stair_velocity_ranges = {
-        "pyramid_stairs": (0.16, 0.45),
-        "pyramid_stairs_inv": (0.16, 0.45),
-        "pyramid_stairs_high": (0.16, 0.35),
-        "pyramid_stairs_inv_high": (0.16, 0.35),
+        "pyramid_stairs": (0.35, 0.55),
+        "pyramid_stairs_inv": (0.35, 0.55),
+        "pyramid_stairs_high": (0.35, 0.45),
+        "pyramid_stairs_inv_high": (0.35, 0.45),
     }
     for name, lin_vel_x in stair_velocity_ranges.items():
         if name in command_cfg.velocity_ranges:

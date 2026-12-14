@@ -382,18 +382,18 @@ class YmbotEParkourAmpEnvCfg(YmbotEParkourEnvCfg):
         # terrain type.  Starting randomly at levels 0--5 filled replay with
         # unrecoverable stair failures before the visual policy could learn.
         self.scene.terrain.max_init_terrain_level = 0
-        # Low stair commands start at 0.16 m/s.  The inherited 0.30 threshold
-        # did not penalize standing still for a large part of that range.
-        self.rewards.rewards.dont_wait.weight = -1.0
+        # Penalize standing or marching in place strongly and lower the always-on
+        # survival reward so the policy must actually climb stairs instead of
+        # collecting survival + swing clearance reward in place.
+        self.rewards.rewards.is_alive.weight = 0.5
+        self.rewards.rewards.dont_wait.weight = -3.0
         self.rewards.rewards.dont_wait.params["command_threshold"] = 0.12
-        # Make actual uphill progress and swing-foot lifting competitive with the
-        # always-on survival reward, without changing flat/downhill behavior.
-        self.rewards.rewards.adaptive_uphill_swing_clearance.weight = 2.0
+        self.rewards.rewards.adaptive_uphill_swing_clearance.weight = 0.5
         self.rewards.rewards.uphill_forward_foot_placement.weight = 1.5
         self.rewards.rewards.uphill_trailing_foot_swing.weight = 1.5
         self.rewards.rewards.uphill_stalled_foothold_penalty.weight = -1.0
-        self.rewards.rewards.uphill_base_lift.weight = 1.0
-        self.rewards.rewards.uphill_forward_progress.weight = 1.5
+        self.rewards.rewards.uphill_base_lift.weight = 2.0
+        self.rewards.rewards.uphill_forward_progress.weight = 3.0
         # Velocity-only promotion advanced the zeta=1 FlashSAC policy from
         # terrain level 1 to 3 roughly 6k iterations earlier, even when the
         # robot fell soon after briefly tracking its command.  Require robust

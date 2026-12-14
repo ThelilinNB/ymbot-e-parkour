@@ -17,16 +17,16 @@ class YmbotEAmpSafeResumePolicyCfg(MoEPolicyCfg):
     """
 
     action_std_clip_max: list[float] = [
-        0.12,  # left hip pitch
+        0.25,  # left hip pitch
         0.30,  # left hip roll
         0.08,  # left hip yaw
-        0.24,  # left knee
+        0.32,  # left knee
         0.45,  # left ankle pitch
         0.27,  # left ankle roll
-        0.12,  # right hip pitch
+        0.25,  # right hip pitch
         0.30,  # right hip roll
         0.08,  # right hip yaw
-        0.24,  # right knee
+        0.32,  # right knee
         0.45,  # right ankle pitch
         0.27,  # right ankle roll
     ]
