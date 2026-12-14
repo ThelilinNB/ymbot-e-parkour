@@ -368,21 +368,24 @@ class YmbotEParkourRoughEnvCfg(ParkourEnvCfg):
         self.scene.leg_volume_points.points_generator.z_max = -0.03
         # 纯视觉策略只从 depth_image 学地形；几何传感器只用于训练期奖励/辅助监督，不进入 policy obs。
         # Ablation: keep the SRU+PIE architecture but restore the old successful reward shape.
+        self.rewards.rewards.is_alive.weight = 0.5
+        self.rewards.rewards.dont_wait.weight = -2.0
+        self.rewards.rewards.dont_wait.params["command_threshold"] = 0.12
         self.rewards.rewards.feet_air_time.weight = 0.3
         self.rewards.rewards.feet_air_time.params["max_reward"] = 0.35
         self.rewards.rewards.swing_foot_clearance.weight = 0.0
         self.rewards.rewards.swing_foot_clearance.params["target_height"] = 0.13
         self.rewards.rewards.swing_foot_clearance.params["std"] = 0.055
-        self.rewards.rewards.adaptive_uphill_swing_clearance.weight = 0.0
+        self.rewards.rewards.adaptive_uphill_swing_clearance.weight = 1.0
         self.rewards.rewards.adaptive_uphill_swing_clearance.params["base_target_height"] = 0.12
         self.rewards.rewards.adaptive_uphill_swing_clearance.params["rise_scale"] = 0.8
         self.rewards.rewards.adaptive_uphill_swing_clearance.params["max_target_height"] = 0.26
         self.rewards.rewards.adaptive_uphill_swing_clearance.params["memory_decay"] = 0.995
-        self.rewards.rewards.uphill_base_lift.weight = 0.2
+        self.rewards.rewards.uphill_base_lift.weight = 2.0
         self.rewards.rewards.uphill_base_lift.params["memory_decay"] = 0.995
-        self.rewards.rewards.uphill_forward_progress.weight = 0.4
+        self.rewards.rewards.uphill_forward_progress.weight = 3.0
         self.rewards.rewards.uphill_forward_progress.params["memory_decay"] = 0.995
-        self.rewards.rewards.uphill_forward_foot_placement.weight = 0.0
+        self.rewards.rewards.uphill_forward_foot_placement.weight = 1.5
         self.rewards.rewards.uphill_forward_foot_placement.params["target_forward"] = 0.32
         self.rewards.rewards.uphill_forward_foot_placement.params["memory_decay"] = 0.995
         self.rewards.rewards.uphill_forward_foothold.weight = 2.5
@@ -390,13 +393,13 @@ class YmbotEParkourRoughEnvCfg(ParkourEnvCfg):
         self.rewards.rewards.uphill_forward_foothold.params["min_height_gain"] = 0.02
         self.rewards.rewards.uphill_forward_foothold.params["target_height_gain"] = 0.12
         self.rewards.rewards.uphill_forward_foothold.params["memory_decay"] = 0.995
-        self.rewards.rewards.uphill_trailing_foot_swing.weight = 0.0
+        self.rewards.rewards.uphill_trailing_foot_swing.weight = 1.5
         self.rewards.rewards.uphill_trailing_foot_swing.params["target_forward"] = 0.32
         self.rewards.rewards.uphill_trailing_foot_swing.params["min_height_gain"] = 0.02
         self.rewards.rewards.uphill_trailing_foot_swing.params["target_height_gain"] = 0.12
         self.rewards.rewards.uphill_trailing_foot_swing.params["target_clearance"] = 0.12
         self.rewards.rewards.uphill_trailing_foot_swing.params["memory_decay"] = 0.995
-        self.rewards.rewards.uphill_stalled_foothold_penalty.weight = 0.0
+        self.rewards.rewards.uphill_stalled_foothold_penalty.weight = -1.0
         self.rewards.rewards.uphill_stalled_foothold_penalty.params["target_forward"] = 0.32
         self.rewards.rewards.uphill_stalled_foothold_penalty.params["min_height_gain"] = 0.02
         self.rewards.rewards.uphill_stalled_foothold_penalty.params["target_height_gain"] = 0.12
