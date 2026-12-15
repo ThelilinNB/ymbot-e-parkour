@@ -64,7 +64,7 @@
 
 ---
 
-## 三、保留权重与复现指令
+## 三、复现指令
 
 仓库日志目录中已清理所有中间旧权重，仅保留最新验证通过的权重文件：
 `logs/instinct_rl/ymbot_e_parkour/20261214_224612_ppo_upstairs_clearance_from20261214_171801/model_56000.pt`
